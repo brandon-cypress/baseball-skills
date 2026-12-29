@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The throw beat the runner. Why was he safe? · Baseball Creator</title>
+<style>
+:root{--ink:#102e32;--red:#aa3926;--paper:#faf8f1;--dark:#064637;--rule:#c8cdc3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{width:min(1120px,92%);margin:auto;padding:26px 0 58px}
+header,footer,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:14px}
+header strong,.label,.index,nav button{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:850}
+header strong{display:flex;align-items:center;gap:10px}
+header span,footer{font-size:13px}
+.label{color:var(--red)}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(39px,5.8vw,78px);margin:28px 0 26px}
+h2{font-size:clamp(27px,3.4vw,40px);margin:24px 0 12px}
+.bar{border-top:1px solid var(--rule);padding:14px 0}
+.key{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:650}
+.key i{width:24px;border-top:3px solid #ac6200}
+.key i:last-of-type{border-top:3px dashed #1364a3;margin-left:8px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+figure{margin:0;background:var(--dark);color:white;overflow:hidden;border-radius:6px}
+figure svg{width:100%;display:block;background:#085242}
+figcaption{border-top:1px solid #ffffff38;padding:15px 18px 19px;font-size:15px;line-height:1.4}
+.index{color:#ffdc7d;display:block;margin-bottom:6px}
+nav{justify-content:start;gap:28px;border-bottom:1px solid var(--rule);margin-top:18px}
+button{padding:13px 0;border:none;background:none;color:inherit;border-bottom:3px solid transparent;cursor:pointer;min-height:48px}
+button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+button:focus-visible{outline:3px solid #1277aa}
+article{max-width:710px;margin:0 auto;padding:10px 0 22px}
+p{margin:.75em 0}
+article p,article li{font:20px/1.55 Georgia,serif}
+li{margin-bottom:9px}
+footer{border-top:1px solid var(--rule);padding-top:18px}
+a{color:inherit}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}
+th,td{border-bottom:1px solid var(--rule);padding:12px 10px 12px 0;vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--red)}
+svg text{font:750 13px system-ui,sans-serif;text-anchor:middle;fill:white}
+svg .player{fill:#102e32}
+.run,.throw{fill:none;stroke-width:4;stroke-linecap:round}
+.run{stroke:#94dbff;stroke-dasharray:6 7;marker-end:url(#blue)}
+.throw{stroke:#ffda69;marker-end:url(#gold)}
+@media(max-width:730px){
+  .strip{grid-template-columns:1fr}figure svg{max-height:225px}
+  header,nav{gap:12px}header span{font-size:12px}nav button{font-size:11px;letter-spacing:.06em}
+  .bar{gap:8px}.label{font-size:11px}article p,article li{font-size:18px}td,th{font-size:14px}
+}
+@media print{
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}main{width:100%;padding:0}
+  .strip{grid-template-columns:repeat(3,1fr)}figcaption{padding:8px;font-size:12px}h1{font-size:28pt}
+  article[hidden]{display:block}article{break-inside:avoid}article p,article li,td{font-size:11pt}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#94dbff"/></marker>
+  <marker id="gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0 L10 5 0 10Z" fill="#ffda69"/></marker>
+  <g id="diamond" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="13" font-weight="750">
+    <path d="M-35 0H375L170 211Z" fill="#116650"/>
+    <path d="M170 208L80 118Q170 -30 260 118Z" fill="#bd8058"/>
+    <path d="M170 186L102 118 170 50 238 118Z" fill="#1b795d"/>
+    <circle cx="170" cy="118" r="13" fill="#bd8058"/>
+    <path d="M-40 -2L170 208 380 -2" stroke="#f8efde" stroke-width="2" fill="none"/>
+    <path d="M170 19l9 9-9 9-9-9zM260 109l9 9-9 9-9-9zM80 109l9 9-9 9-9-9zM162 201h16v8l-8 6-8-6z" fill="white"/>
+    <text x="48" y="122">3B</text><text x="295" y="122">1B</text><text x="139" y="28">2B</text>
+  </g>
+  <g id="runner"><circle r="13" stroke="white" stroke-width="2" fill="#145b9b"/><text y="4" text-anchor="middle" fill="white" font-family="system-ui, sans-serif" font-size="13" font-weight="750">R</text></g>
+  <g id="ball"><circle r="6" fill="#ffda69" stroke="#102e32" stroke-width="2"/></g>
+</defs>
+</svg>
+<main>
+<header><strong><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path fill="#aa3926" d="M15 0L30 15 15 30 0 15Z"/><path fill="#faf8f1" d="M9 9H21V16L15 22 9 16Z"/></svg>Baseball Creator</strong><span>One play in three formats &nbsp; / &nbsp; Fictional example</span></header>
+<h1>The throw beat the runner.<br>Why was he safe?</h1>
+<div class="bar"><div class="label">Top 4th &nbsp; · &nbsp; Tied 1–1 &nbsp; · &nbsp; 1 out &nbsp; · &nbsp; Runner on first</div><div class="key"><i></i> <span>Ball path</span> <i></i> Runner path</div></div>
+<div class="strip">
+<figure>
+<svg viewBox="0 0 340 230" role="img" aria-label="With first occupied, a fair grounder goes to first base. The runner must advance to second.">
+<use href="#diamond"/>
+<path class="throw" d="M172 195L242 111"/><use href="#ball" x="210" y="150"/>
+<path class="run" d="M246 104L183 41"/><use href="#runner" x="260" y="118"/>
+<path class="run" d="M191 203L252 141"/>
+<circle cx="170" cy="208" r="13" fill="#145b9b" stroke="white" stroke-width="2"/><text x="170" y="212">B</text>
+</svg>
+<figcaption><span class="index">01 &nbsp; / &nbsp; Force on</span>The batter heads for first. The runner who started there has to move.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 340 230" role="img" aria-label="The first baseman with the ball retires the batter at first. The force at second disappears.">
+<use href="#diamond"/>
+<path class="run" d="M246 104L183 41"/><use href="#runner" x="214" y="72"/>
+<circle cx="260" cy="118" r="18" fill="none" stroke="#ffda69" stroke-width="3"/>
+<use href="#ball" x="260" y="118"/>
+<path d="M258 141L236 168H202" stroke="#ffda69" stroke-width="2" fill="none"/>
+<text x="170" y="173">OUT 2</text>
+</svg>
+<figcaption><span class="index">02 &nbsp; / &nbsp; Force off</span>The first baseman fields the ball and steps on first. The batter is out.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 340 230" role="img" aria-label="The throw reaches the shortstop on second. The runner touches second without a tag and is safe.">
+<use href="#diamond"/>
+<path class="throw" d="M250 98L181 26"/>
+<path class="run" d="M247 119L181 47"/>
+<use href="#ball" x="170" y="21"/>
+<use href="#runner" x="170" y="42"/>
+<text x="170" y="82">SAFE</text>
+</svg>
+<figcaption><span class="index">03 &nbsp; / &nbsp; Tag needed</span>The shortstop catches the throw on second. The runner slides in untouched.</figcaption>
+</figure>
+</div>
+<nav aria-label="Example format">
+<button aria-controls="story" aria-pressed="true">Article</button>
+<button aria-controls="video" aria-pressed="false">Video script</button>
+<button aria-controls="field" aria-pressed="false">Practice card</button>
+</nav>
+<article id="story">
+<h2>Watch the first baseman’s foot.</h2>
+<p>That’s where the play at second changed.</p>
+<p>With one out and a runner on first, the batter hits a ground ball straight to first base. The first baseman scoops it up and steps on the bag. Two outs. Then comes a perfect throw to second. The shortstop catches it on the bag. The runner slides in a moment later.</p>
+<p><strong>Safe.</strong></p>
+<p>As soon as the first baseman stepped on first, the batter was out. Nobody needed the runner’s old base anymore. From that instant, the shortstop had to tag the runner while he was off the bag. A foot on second couldn’t finish the job.</p>
+<p>Try the same grounder again. This time the first baseman throws to second before touching first. What can the shortstop do now?</p>
+</article>
+<article id="video">
+<h2>Twenty seconds on the diamond</h2>
+<p>Vertical video. Keep the glove, sliding runner and base in the same shot at second. Use captions throughout.</p>
+<table><thead><tr><th>Time</th><th>Picture</th><th>Voice</th></tr></thead><tbody>
+<tr><td>0–4 s</td><td>High behind home. Highlight the runner at first. Follow the grounder.</td><td>One out. Runner on first. Watch the first baseman’s foot.</td></tr>
+<tr><td>4–7 s</td><td>Show control and the cleat on first. Light the second out.</td><td>That’s out number two.</td></tr>
+<tr><td>7–12 s</td><td>Follow the throw. Freeze as the shortstop catches it. Leave a beat.</td><td>The throw beats him. Is the bag enough?</td></tr>
+<tr><td>12–15 s</td><td>Resume. Show daylight between glove and runner as he slides in.</td><td>Safe. No tag.</td></tr>
+<tr><td>15–20 s</td><td>Label the replay. Cut from the first out to the missing tag.</td><td>That step on first erased the force. Now the shortstop needs a tag.</td></tr>
+</tbody></table>
+</article>
+<article id="field">
+<h2>Change the order of the outs</h2>
+<p>Five minutes in pairs. Draw a diamond. Use a coin for the batter, a button for the runner and a pencil eraser for the ball. Start each turn with one out and a runner on first.</p>
+<ol><li>Move the eraser to first before the coin arrives. Toss the imaginary throw to second. “Will touching second get another out?”</li>
+<li>Reset. This time throw to second first. Get the ball to the bag before the runner. “Which base does the batter need now?”</li>
+<li>Swap roles. Ask your partner to show a play where a tag makes the third out.</li></ol>
+<p><strong>Coach’s key.</strong> Retiring the batter first removes the force at second. Throwing to second first keeps that force alive. After retiring the batter at first, tag the advancing runner before the slide reaches second for the third out.</p>
+</article>
+<footer><span>Professional baseball example &nbsp; · &nbsp; Illustrations show the key actions only.</span><a href="https://www.mlb.com/glossary/rules/force-play">MLB force play reference</a></footer>
+</main>
+<script>
+const buttons = document.querySelectorAll('nav button');
+function choose(button){
+  for (const b of buttons){
+    b.setAttribute('aria-pressed', String(b === button));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = b !== button;
+  }
+}
+for (const b of buttons) b.addEventListener('click', () => choose(b));
+choose(buttons[0]);
+</script>
+</body>
+</html>

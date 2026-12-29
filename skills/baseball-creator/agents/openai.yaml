@@ -1,0 +1,4 @@
+interface:
+  display_name: "Baseball Creator"
+  short_description: "Create accurate baseball stories, visuals, lessons and games"
+  default_prompt: "Use $baseball-creator to explain how throwing to first can erase a force at second. Make a 20-second video script and a three-panel graphic for new fans."

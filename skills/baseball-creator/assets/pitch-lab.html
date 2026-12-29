@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pitch spin lab · Baseball Creator</title>
+<style>
+:root{--ink:#102e32;--paper:#faf8f1;--red:#aa3926;--gold:#ffdc7d;--rule:#c8cdc3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1040px,92%);margin:auto;padding:24px 0 36px}
+header,.bar,.controls,.brand,.camera,#play{display:flex;align-items:center}
+header,.bar{justify-content:space-between;gap:12px}
+header{border-bottom:2px solid;padding-bottom:12px;font-size:13px}
+.brand,#direction,h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:850}
+.brand{gap:9px}
+h1{font:bold clamp(38px,6vw,70px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:24px 0 10px}
+p{margin:0;text-wrap:pretty}
+.bar{flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--rule);padding:9px 0}
+#direction,h2{color:var(--red)}
+button,input,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;font-size:14px;font-weight:750;min-height:44px;padding:0 12px}
+button:hover,select:hover{opacity:.86}
+:focus-visible{outline:3px solid #1477ae;outline-offset:3px}
+.camera{background:#e9e9df;border-radius:6px}
+.camera [aria-pressed=true]{background:var(--ink);color:white;border-radius:5px}
+.stage{background:#064637;color:white;border-radius:7px;overflow:hidden}
+.stage :focus-visible{outline-color:white}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0;text-align:center;padding:18px 6px 14px;background:radial-gradient(ellipse at center,#187158,transparent 75%)}
+figure+figure{border-left:1px solid #ffffff40}
+.choose{display:inline-block;position:relative;max-width:100%}
+.choose:after{position:absolute;right:13px;top:15px;content:"";width:8px;height:8px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+select{appearance:none;max-width:100%;border:1px solid #ffffff55;background:#064637;border-radius:5px;padding:0 35px 0 14px;font-size:clamp(16px,2.2vw,21px);font-weight:700;height:44px}
+canvas{display:block;margin:6px auto;width:min(100%,36vh,316px);aspect-ratio:1;height:auto}
+figcaption{font-weight:700;color:var(--gold);font-size:15px}
+.controls{padding:13px 3%;gap:16px;background:var(--ink);font-size:14px}
+#play{background:var(--gold);color:var(--ink);border-radius:5px;min-width:106px;justify-content:center;gap:8px}
+#reset{padding:0 2px}
+input{flex:1;min-width:0;margin:0;accent-color:var(--gold);height:40px}
+output{min-width:5ch;text-align:right;font-variant-numeric:tabular-nums}
+.notes{gap:5%;margin:22px 0}
+h2{margin:0 0 6px}
+.notes p{font:19px/1.45 Georgia,serif}
+footer{border-top:1px solid var(--rule);padding-top:12px;font-size:13px}
+@media(max-width:600px){
+  main{padding-top:15px;width:94%}header{font-size:12px}.brand{letter-spacing:.06em;font-size:11px;gap:6px}
+  h1{margin-top:18px}body{font-size:15px}
+  .bar{flex-direction:column-reverse;gap:9px;margin-top:12px}
+  #direction{font-size:11px}figure{padding:12px 5px}
+  select{padding:0 24px 0 7px}.choose:after{right:9px}
+  canvas{width:100%}
+  figcaption{font-size:13px}
+  .controls{gap:9px;font-size:13px;padding:10px}
+  #play{min-width:74px;padding:0 6px;gap:4px}#play svg{width:12px}
+  .notes{grid-template-columns:1fr;gap:16px;margin:17px 0}.notes p{font-size:17px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <strong class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path fill="#aa3926" d="M15 0L30 15 15 30 0 15Z"/><path fill="#faf8f1" d="M9 9H21V16L15 22 9 16Z"/></svg>Baseball Creator</strong>
+    <span>Pitch spin lab</span>
+  </header>
+  <h1>Watch the seams.</h1>
+  <p>Choose two pitches. Press play to compare them in slow motion, or drag the slider to follow one stitch.</p>
+  <div class="bar">
+    <div id="direction" aria-live="polite"></div>
+    <div class="camera" role="group" aria-label="Camera angle">
+      <button id="side" aria-pressed="true">Side view</button>
+      <button id="catcher" aria-pressed="false">Catcher’s view</button>
+    </div>
+  </div>
+  <section class="stage" aria-label="Pitch comparison">
+    <div class="pair">
+      <figure>
+        <div class="choose"><select id="left" aria-label="Left pitch"></select></div>
+        <canvas id="ball-left" role="img"></canvas>
+        <figcaption id="spin-left"></figcaption>
+      </figure>
+      <figure>
+        <div class="choose"><select id="right" aria-label="Right pitch"></select></div>
+        <canvas id="ball-right" role="img"></canvas>
+        <figcaption id="spin-right"></figcaption>
+      </figure>
+    </div>
+    <div class="controls">
+      <button id="play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="icon" fill="currentColor"/></svg><span id="action">Play</span></button>
+      <button id="reset" title="Return to release">Reset</button>
+      <input type="range" id="scrub" min="0" max="100" step="0.1" value="0" aria-label="Pitch progress from release to home plate">
+      <output for="scrub" id="percent" aria-live="off">0%</output>
+    </div>
+  </section>
+  <div class="pair notes" aria-live="polite">
+    <div><h2 id="name-left"></h2><p id="note-left"></p></div>
+    <div><h2 id="name-right"></h2><p id="note-right"></p></div>
+  </div>
+  <footer>Illustrative spin only. Each ball stays centered while the slider tracks the pitch from release to home plate. Actual spin varies by pitcher.</footer>
+  <noscript>Enable JavaScript to compare the pitches.</noscript>
+</main>
+<script type="application/json" id="pitch-data">__PITCH_DATA__</script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const {hand,seam,pitches} = JSON.parse($('pitch-data').textContent);
+const unit = v => { const length = Math.hypot(...v); return v.map(x => x / length); };
+const cross = ([x,y,z],[a,b,c]) => [y*c-z*b,z*a-x*c,x*b-y*a];
+
+
+// Place the stitches an equal distance apart along the closed leather seam.
+const loop = [...seam,seam[0]];
+const distances = [0];
+for(let i=1; i<loop.length; i++){
+  const length = Math.hypot(...loop[i].map((n,k) => n - loop[i-1][k]));
+  distances.push(distances[i-1]+length);
+}
+const stitches = [];
+let segment = 1;
+for(let i=0; i<108; i++){
+  const at = (i+.5)/108 * distances[seam.length];
+  while(distances[segment] < at) segment++;
+  const start = loop[segment-1];
+  const edge = loop[segment].map((n,k) => n-start[k]);
+  const t = (at-distances[segment-1])/(distances[segment]-distances[segment-1]);
+  const normal = unit(start.map((n,k) => n+edge[k]*t));
+  const across = unit(cross(normal,edge));
+  const along = cross(across,normal);
+  const point = (s,d) => unit(normal.map((n,k) => n+s*across[k]+d*along[k]));
+  stitches.push([point(-.035,-.022),point(0,.022),point(.035,-.022)]);
+}
+
+let catcher = false, progress = 0, playing = false, frame, last;
+function projector(pitch){
+  // Interpolate the exact same signed, densely sampled rotations as the exported track.
+  const samples = pitch.quaternions, at = (samples.length-1)*progress;
+  const i = Math.min(samples.length-2,Math.floor(at));
+  const [x,y,z,w] = unit(samples[i].map((v,k) => v+(samples[i+1][k]-v)*(at-i)));
+  return ([u,v,r]) => {
+    const X = (1-2*y*y-2*z*z)*u + 2*(x*y-w*z)*v + 2*(x*z+w*y)*r;
+    const Y = 2*(x*y+w*z)*u + (1-2*x*x-2*z*z)*v + 2*(y*z-w*x)*r;
+    const Z = 2*(x*z-w*y)*u + 2*(y*z+w*x)*v + (1-2*x*x-2*y*y)*r;
+    // Screen right, screen down, depth toward viewer.
+    return catcher ? [X,-Y,Z] : [Z,-Y,-X];
+  };
+}
+
+function draw(canvas,pitch){
+  const size = Math.max(1,Math.round(canvas.clientWidth * Math.min(3,window.devicePixelRatio || 1)));
+  if(canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const radius = size*.43;
+  ctx.setTransform(radius,0,0,radius,size/2,size/2);
+  ctx.clearRect(-2,-2,4,4);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(0,0,1,0,2*Math.PI);
+  ctx.clip();
+  const leather = ctx.createRadialGradient(-.35,-.42,.04,-.12,-.17,1.2);
+  leather.addColorStop(0,'#fffef7');
+  leather.addColorStop(.52,'#fbf6e9');
+  leather.addColorStop(.78,'#e3ddce');
+  leather.addColorStop(1,'#9d9f91');
+  ctx.fillStyle = leather;
+  ctx.fillRect(-1,-1,2,2);
+  const project = projector(pitch);
+  // Clip each segment at the silhouette, including partial stitches.
+  function trace(path){
+    let previous = project(path[0]);
+    if(previous[2]>=0) ctx.moveTo(previous[0],previous[1]);
+    for(let i=1; i<path.length; i++){
+      const next = project(path[i]);
+      const [x,y,z] = previous;
+      if((z<0) !== (next[2]<0)){
+        const t = z/(z-next[2]);
+        const X = x+t*(next[0]-x), Y = y+t*(next[1]-y);
+        if(z<0) ctx.moveTo(X,Y); else ctx.lineTo(X,Y);
+      }
+      if(next[2]>=0) ctx.lineTo(next[0],next[1]);
+      previous = next;
+    }
+  }
+  function stroke(width,color){
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.beginPath();
+  trace(loop);
+  stroke(.037,'#7b3b2424');
+  stroke(.009,'#836f5e');
+  ctx.beginPath();
+  stitches.forEach(trace);
+  stroke(.029,'#7a211943');
+  stroke(.019,'#a51526');
+  stroke(.006,'#e14d40');
+  const rim = ctx.createRadialGradient(0,0,.64,0,0,1);
+  rim.addColorStop(0,'#19342a00');
+  rim.addColorStop(.9,'#19342a20');
+  rim.addColorStop(1,'#19342a48');
+  ctx.fillStyle = rim;
+  ctx.fillRect(-1,-1,2,2);
+  ctx.restore();
+}
+
+const panels = ['left','right'].map((id,index) => {
+  const select = $(id), canvas = $('ball-'+id);
+  for(const pitch of pitches) select.add(new Option(pitch.title,pitch.type));
+  const initial = pitches.find(p => p.type === (index ? 'curveball' : 'fastball'));
+  select.value = (initial || pitches[index] || pitches[0]).type;
+  select.onchange = refresh;
+  return {id,select,canvas};
+});
+function refresh(){
+  $('side').setAttribute('aria-pressed',!catcher);
+  $('catcher').setAttribute('aria-pressed',catcher);
+  $('direction').textContent = (hand === 'left' ? 'LHP' : 'RHP') + (catcher ? ' · Pitch travels toward you' : ' · Pitch travels left to right →');
+  for(const panel of panels){
+    const {id,select,canvas} = panel;
+    const pitch = panel.pitch = pitches[select.selectedIndex];
+    $('spin-'+id).textContent = pitch.spin;
+    $('name-'+id).textContent = pitch.title;
+    $('note-'+id).textContent = pitch.description;
+    canvas.setAttribute('aria-label',pitch.title+', '+pitch.spin+', '+(catcher ? 'catcher’s view' : 'side view'));
+  }
+  render();
+}
+function render(){
+  for(const {canvas,pitch} of panels) draw(canvas,pitch);
+  $('scrub').value = progress*100;
+  $('percent').textContent = Math.round(progress*100)+'%';
+}
+const duration = Math.max(8000,...pitches.map(p => Math.abs(p.turns)*1400));
+function animate(now){
+  progress = Math.min(1,progress + Math.max(0,Math.min(80,now-last))/duration);
+  last = now;
+  render();
+  if(progress<1) frame = requestAnimationFrame(animate);
+  else setPlaying(false);
+}
+function setPlaying(value){
+  cancelAnimationFrame(frame);
+  playing = value;
+  if(playing){
+    if(progress===1) progress = 0;
+    last = performance.now();
+    frame = requestAnimationFrame(animate);
+  }
+  $('action').textContent = playing ? 'Pause' : progress===1 ? 'Replay' : 'Play';
+  $('icon').setAttribute('d',playing ? 'M2 1H6V15H2Z M10 1H14V15H10Z' : 'M3 1L15 8 3 15Z');
+}
+function seek(value){
+  progress = value;
+  setPlaying(false);
+  render();
+}
+$('side').onclick = () => { catcher = false; refresh(); };
+$('catcher').onclick = () => { catcher = true; refresh(); };
+$('play').onclick = () => setPlaying(!playing);
+$('reset').onclick = () => seek(0);
+$('scrub').oninput = event => seek(event.target.valueAsNumber/100);
+window.addEventListener('resize',render);
+document.addEventListener('visibilitychange',() => { if(document.hidden) setPlaying(false); });
+setPlaying(false);
+refresh();
+})();
+</script>
+</body>
+</html>

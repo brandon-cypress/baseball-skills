@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baseball replay</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e32;--paper:#fbf8ef;--gold:#ffd966;--rule:#d5d7cc}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1100px,94%);display:grid;grid-template-columns:minmax(0,1.93fr) minmax(290px,1fr);grid-template-rows:auto 1fr;gap:24px 4%;margin:30px auto}
+header,aside{grid-column:2}
+header{padding-top:12px}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:.14em;color:#ac3d24;font-size:12px;font-weight:850;text-transform:uppercase}
+h1{font:bold clamp(34px,4.2vw,54px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:16px 0 12px;text-wrap:balance;overflow-wrap:anywhere}
+p{margin:0;color:#52625e}
+section{grid-column:1;grid-row:1/3;align-self:start;background:var(--ink);color:white;overflow:hidden;border-radius:16px;box-shadow:0 12px 30px #132e3215}
+#field{display:block;width:100%;background:#103639}
+.legend,.controls{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px)}
+.legend{background:#103639;font-size:13px;color:#ebf3e5;padding:14px 4px 0;font-weight:600}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";width:10px;height:10px;background:#153a54;border:1.5px solid white;border-radius:100%}
+.legend span+span:before{background:#f26745;border-radius:2px;transform:rotate(45deg)}
+.legend span:last-child:before{background:var(--gold);border-radius:50%}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{padding:0;border:0;background:none;font-weight:700;min-height:44px}
+button:hover{opacity:.84}
+:focus-visible{outline:3px solid #2da7bf;outline-offset:2px}
+.controls{border-top:1px solid #fff2;padding:15px 4%;font-size:14px;font-variant-numeric:tabular-nums}
+.controls button{min-width:40px}
+#play{border-radius:50%;background:var(--gold);color:var(--ink);width:44px;flex:none}
+button svg{display:block;margin:auto}
+input{min-width:0;flex:1;height:40px;accent-color:var(--gold);margin:0}
+#clock{white-space:nowrap}
+aside{min-width:0}
+h2{text-transform:uppercase;font-size:12px;letter-spacing:.15em;margin:0;padding-bottom:10px;border-bottom:2px solid}
+#events{max-height:290px;overflow:auto}
+#events button{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);text-align:left;width:100%;padding:14px 6px;font-weight:550;font-size:15px;overflow-wrap:anywhere}
+#events button:focus-visible{outline-offset:-3px}
+#events b{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#576c68}
+#events [aria-current],#events [aria-current] b{color:#a53d22;background:#f6ebd9;font-weight:750}
+#call{font-size:16px;padding:0 5% 17px;color:#fff;min-height:42px;overflow-wrap:anywhere}
+@media(max-width:800px){
+main{width:min(94%,610px);margin:16px auto 24px;display:flex;flex-direction:column;gap:16px}
+header{padding:0 4px}h1{margin:9px 0;font-size:32px}
+header p,#call{font-size:14px}section{width:100%;border-radius:12px}
+.controls{padding:11px 3%;gap:5px;font-size:12px}
+.legend{font-size:12px;gap:15px}#events{max-height:none}
+}
+</style>
+<main>
+  <header>
+    <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M5 4 Q13 12 5 20 M19 4 Q11 12 19 20" stroke-dasharray="3 1" transform="rotate(35 12 12)"/></svg>Baseball replay</div>
+    <h1 id="title"></h1><p id="sub"></p>
+  </header>
+  <section aria-label="Replay controls and field">
+    <div class="legend"><span>Fielders</span><span>Runners</span><span>Ball</span></div>
+    <svg id="field" viewBox="0 0 940 735" role="img" aria-label="Overhead baseball field. Home plate is at the bottom, first base on the right.">
+      <defs>
+        <pattern id="cut" width="108" height="108" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="108" height="108" fill="#1e755e"/><rect width="54" height="108" fill="#227e64"/>
+        </pattern>
+        <path id="fan" d="M39 229 A610 610 0 0 1 901 229 L525 675 Q470 734 415 675 Z"/>
+      </defs>
+      <use href="#fan" stroke="#0a272c" stroke-width="22" fill="none"/>
+      <use href="#fan" stroke="#f3c366" stroke-width="4" fill="url(#cut)"/>
+      <path d="M52 242 A591 591 0 0 1 888 242" fill="none" stroke="#ac6248" stroke-width="33"/>
+      <path d="M321 531 Q285 498 335 421 Q470 234 605 421 Q655 498 619 531 L470 680Z" fill="#cf865e"/>
+      <path d="M470 403 L588 520 470 638 352 520Z" fill="url(#cut)"/>
+      <g fill="#cf865e"><circle cx="470" cy="520" r="24"/><circle cx="470" cy="660" r="30"/></g>
+      <path d="M39 229 L470 660 901 229" fill="none" stroke="#fff9dc" stroke-width="3"/>
+      <path d="M39 229v-25 M901 229v-25" stroke="#ffce51" stroke-width="6"/>
+      <path d="M444 646h15v29h-15Z M481 646h15v29h-15Z" fill="none" stroke="#fff" stroke-width="2"/>
+      <g id="bags" fill="#fff8dc"></g>
+      <polyline id="trail" fill="none" stroke="#ffd966" stroke-width="5" stroke-linecap="round" opacity=".92"/>
+      <g id="defense"></g><g id="offense"></g>
+      <g id="ball"><ellipse rx="11" ry="6" fill="#081e23" opacity=".55"/><path stroke="white" stroke-width="2" stroke-dasharray="3 4"/><circle r="10" fill="#ffdb45" stroke="#fff" stroke-width="3"/></g>
+    </svg>
+    <div class="controls">
+      <button id="play" aria-label="Play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path id="icon"/></svg></button>
+      <button id="restart" aria-label="Restart replay"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 4v6h6 M3 10a9 9 0 1 1 2 9"/></svg></button>
+      <input id="scrub" type="range" min="0" step=".001" value="0" aria-label="Replay time">
+      <output id="clock" aria-live="off"></output>
+      <button id="speed" title="Change playback speed" aria-label="Playback speed 1×">1×</button>
+    </div>
+    <p id="call" aria-live="polite"></p>
+  </section>
+  <aside><h2>Play by play</h2><div id="events"></div></aside>
+</main>
+<script id="data" type="application/json">__PLAY_DATA__</script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const {title,subtitle,bases,frames,result} = JSON.parse($('data').textContent);
+document.title = $('title').textContent = title;
+$('sub').textContent = subtitle;
+const first = frames[0].t, duration = frames.at(-1).t - first;
+const scrub = $('scrub'), play = $('play'), ball = $('ball');
+scrub.max = duration;
+const svg = (parent,tag,attrs) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  parent.append(node);
+  return node;
+};
+const x = point => 470 + 10*point[0], y = point => 660 + 10*point[2], height = point => Math.max(0,point[1])*4;
+const move = (node,p) => node.setAttribute('transform','translate('+x(p)+' '+y(p)+')');
+bases.slice(0,4).forEach((p,i)=>move(svg($('bags'),'path',{d:i?'M0 -11L11 0 0 11 -11 0Z':'M-8 -7H8V1L0 8 -8 1Z'}),p));
+// Keep the camera stationary through the play, including balls over the fence.
+let half=470, minY=0, maxY=735;
+for(const f of frames){
+  for(const p of [f.ball,...Object.values(f.fielders),...f.runners.map(r=>r.pos)]){
+    half=Math.max(half,Math.abs(x(p)-470)+32);
+    minY=Math.min(minY,y(p)-height(p)-32);
+    maxY=Math.max(maxY,y(p)+55);
+  }
+}
+$('field').setAttribute('viewBox',[470-half,minY,half*2,maxY-minY].join(' '));
+const actors = new Map();
+function actor(id,p,runner){
+  const key = (runner?'r':'f')+id;
+  if(!actors.has(key)){
+    const g = svg($(runner?'offense':'defense'),'g',{});
+    svg(g,'title',{}).textContent = (runner?'Runner ':'Fielder ')+id;
+    if(runner){
+      svg(g,'path',{d:'M0 0v20',stroke:'#ffedd0','stroke-width':4});
+      svg(g,'path',{d:'M0 10L20 30 0 50 -20 30Z',fill:'#eb5a37',stroke:'white','stroke-width':3});
+    } else {
+      svg(g,'circle',{r:21,fill:'#153a54',stroke:'#fff8dc','stroke-width':3});
+      svg(g,'text',{y:7,fill:'white','text-anchor':'middle','font-family':'system-ui','font-weight':850,'font-size':21}).textContent=id;
+    }
+    actors.set(key,g);
+  }
+  const node=actors.get(key);
+  node.style.display='';
+  move(node,p);
+}
+const cues=[];
+function addCue(t,text){
+  if(!text || text===cues.at(-1)?.text)return;
+  const button=document.createElement('button'), stamp=document.createElement('b');
+  stamp.textContent=t.toFixed(1)+' s';
+  button.append(stamp,text);
+  button.onclick=()=>seek(t);
+  $('events').append(button);
+  cues.push({t,text,button});
+}
+for(const f of frames)addCue(f.t-first,f.caption);
+addCue(duration,result);
+let time=0, playing=false, speed=1, last=0, raf, active;
+function render(t){
+  time=Math.max(0,Math.min(duration,t));
+  scrub.value=time;
+  $('clock').textContent=time.toFixed(1)+' / '+duration.toFixed(1)+' s';
+  scrub.setAttribute('aria-valuetext',time.toFixed(1)+' seconds');
+  let i=0, hi=frames.length;
+  while(i+1<hi){
+    const mid=(i+hi)>>1;
+    if(frames[mid].t-first<=time)i=mid;
+    else hi=mid;
+  }
+  const a=frames[i], b=frames[i+1] || a, w=a===b?0:(time-(a.t-first))/(b.t-a.t);
+  const blend=(p,q=p)=>p.map((v,j)=>v+(q[j]-v)*w);
+  for(const node of actors.values())node.style.display='none';
+  for(const [id,p] of Object.entries(a.fielders))actor(id,blend(p,b.fielders[id]),false);
+  for(const r of a.runners)actor(r.id,blend(r.pos,b.runners.find(v=>v.id===r.id)?.pos),true);
+  const p=blend(a.ball,b.ball), h=height(p);
+  move(ball,p);
+  ball.children[1].setAttribute('d','M0 0V'+(-h));
+  ball.children[2].setAttribute('cy',-h);
+  const xy=pt=>x(pt)+','+(y(pt)-height(pt));
+  let start=i;
+  while(start>0 && a.t-frames[start-1].t<.6)start--;
+  $('trail').setAttribute('points',frames.slice(start,i+1).map(v=>xy(v.ball)).concat(xy(p)).join(' '));
+  const cue=cues.findLast(c=>c.t<=time);
+  if(cue!==active){
+    active?.button.removeAttribute('aria-current');
+    active=cue;
+    cue?.button.setAttribute('aria-current','step');
+    $('call').textContent=cue?.text || '';
+    const list=$('events');
+    if(cue && list.scrollHeight>list.clientHeight){
+      const delta=cue.button.getBoundingClientRect().top-list.getBoundingClientRect().top;
+      if(delta<0 || delta+cue.button.offsetHeight>list.clientHeight)list.scrollTop+=delta;
+    }
+  }
+}
+function tick(now){
+  render(time+Math.max(0,now-last)*speed/1000);
+  last=now;
+  if(time>=duration)run(false);
+  else raf=requestAnimationFrame(tick);
+}
+function run(on){
+  cancelAnimationFrame(raf);
+  playing=on;
+  play.setAttribute('aria-label',on?'Pause':'Play');
+  $('icon').setAttribute('d',on?'M5 4h5v16H5ZM14 4h5v16h-5Z':'M7 3L21 12 7 21Z');
+  if(on){
+    if(time>=duration)render(0);
+    last=performance.now();
+    raf=requestAnimationFrame(tick);
+  }
+}
+function seek(t){run(false);render(t)}
+play.onclick=()=>run(!playing);
+$('restart').onclick=()=>{render(0);run(true)};
+scrub.oninput=()=>seek(Number(scrub.value));
+scrub.onkeydown=e=>{
+  if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+    e.preventDefault();
+    seek(time+(e.key==='ArrowLeft' ? -0.1 : 0.1));
+  }
+};
+$('speed').onclick=()=>{
+  speed=speed===1 ? 0.5 : speed===0.5 ? 0.25 : 1;
+  $('speed').textContent=speed+'×';
+  $('speed').setAttribute('aria-label','Playback speed '+speed+'×');
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)run(false)});
+seek(0);
+})();
+</script>
+</html>
