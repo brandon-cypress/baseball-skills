@@ -89,11 +89,12 @@ When the delivery begins, use the recorded `pitch.pitcherId` and `pitch.hand` th
 From the skill directory, run with `node --input-type=module` or place the snippet in an ES module with adjusted imports.
 
 ```js
-import { createGame, chooseZone, choosePitchType, pitch, step, swing } from './assets/baseball/engine.mjs'
+import { createGame, armLeadOff, chooseZone, choosePitchType, pitch, step, swing } from './assets/baseball/engine.mjs'
 import { selectPitcher, currentPitcher } from './assets/baseball/pitcher-identity.mjs'
 const g = createGame({advanced:true, zoneCount:4, networked:true, guided:true, runnerControl:true})
 g.bases = [true, false, false]
 g.baseRunnerCharacterIds = [g.lineups[g.club].at(-1), null, null]
+armLeadOff(g)
 selectPitcher(g, 'P07')
 console.log(currentPitcher(g).name, currentPitcher(g).handedness)
 chooseZone(g, 1, 'batter')
@@ -105,7 +106,7 @@ swing(g)
 console.log(g.pitch.delivery, g.pitch.type, g.phase, g.play?.contact?.type)
 ```
 
-Here `networked` enables separate inputs locally. It opens no connection. The example puts the preceding hitter on first, so the left-hander works from the stretch. Set `g.bases` and `g.baseRunnerCharacterIds` together in first, second, third order before delivery. Keep empty slots null in the identity array. Remove both setup lines to see the windup.
+Here `networked` enables separate inputs locally. It opens no connection. The example puts the preceding hitter on first, so the left-hander works from the stretch. When staging a play manually, set `g.bases` and `g.baseRunnerCharacterIds` together in first, second, third order. Keep empty slots null in the identity array. Call `armLeadOff(g)` once while ready to refresh the lead animation. Normal play transitions handle this automatically. Omit all three setup lines to see the windup.
 
 Use `canControlRunners(g)` and `setRunnerCommand(g,'advance')` or `'hold'` while live. In guided defense, check `waitingForThrow(g)` and call `throwTo(g,base)` to resume. For a custom lineup supply distinct string IDs in `g.lineups.navy` and `g.lineups.silver`, and `g.players[id] = {name,number,battingHand}` after initializing `g.players = {}`. Call `beginBatterAppearance(g)` from `batter-identity.mjs` after setup. Keep the snapshot through the result and record field frames with `createReplay()` from `replay.mjs`. For slow motion before contact, save the live pitch clock, ball center and orientation on each step or render the standalone pitch track.
 

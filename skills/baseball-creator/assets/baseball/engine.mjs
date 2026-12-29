@@ -1100,3 +1100,5 @@ export function step(g, dt, input = { x: 0, y: 0 }) {
     if (g.play?.ground) g.play.groundAt ??= g.play.time;
   }
 }
+
+export { armLeadOff };

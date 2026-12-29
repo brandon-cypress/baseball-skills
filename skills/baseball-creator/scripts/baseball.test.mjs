@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createPlay, renderHtml } from './create-play.mjs';
 import { createGame, forceTargets, awardWalk, pitch, pitchPosition, swing, step, choosePitchType,
-  chooseZone, startFieldPlay, nextPlay, waitingForThrow, throwTo } from '../assets/baseball/engine.mjs';
+  chooseZone, startFieldPlay, nextPlay, waitingForThrow, throwTo, armLeadOff } from '../assets/baseball/engine.mjs';
 import { DEFENSIVE_DRILLS, predictBall } from '../assets/baseball/defense.mjs';
 import { zoneContact, advancedTiming } from '../assets/baseball/advanced.mjs';
 import { baseballSeamPoint } from '../assets/baseball/baseball-model.mjs';
@@ -52,6 +52,26 @@ test('release precedes flight with both deliveries and all pitches', () => {
     assert.ok(swing(g));
     assert.equal(g.phase,'field');
   }
+});
+
+test('a staged runner leads off and retains the same identity at contact', () => {
+  const g=createGame({advanced:true,zoneCount:4,networked:true,runnerControl:true});
+  const runner=g.lineups[g.club].at(-1);
+  g.bases=[true,false,false];
+  g.baseRunnerCharacterIds=[runner,null,null];
+  armLeadOff(g);
+  assert.ok(g.leadOff.active);
+  chooseZone(g,1,'batter');
+  chooseZone(g,1,'pitcher');
+  choosePitchType(g,'curveball');
+  selectPitcher(g,'P07');
+  pitch(g);
+  assert.equal(g.pitch.delivery,'stretch');
+  for (let i=0;i<600 && g.phase==='pitch' && g.ball[2]<-.2;i++) step(g,1/120);
+  assert.ok(swing(g));
+  const fromFirst=g.runners.find(r=>r.from===1);
+  assert.equal(fromFirst.characterId,runner);
+  assert.equal(fromFirst.leadOffProgress,1);
 });
 
 test('each defense keeps its pitcher and recorded plays keep the throwing arm', () => {
