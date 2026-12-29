@@ -2,6 +2,8 @@
 
 The teaching style here comes from a high-repetition youth program. Keep players moving, learning to read the game and trying the decision again. Adjust language, distances, equipment, throwing load and complexity to the actual group. These are adaptable practice designs.
 
+For individual feedback, use [Player development](player-development.md) to choose an observable cue and a retest. Use [Strategy](strategy.md) to set the game situation.
+
 ## Teach one read
 
 1. Put the learner in a position. Give the outs, runners, relevant count and a visible or audible cue. Let them answer before the reveal. Ask “What did you see?” so a lucky guess is easy to spot.

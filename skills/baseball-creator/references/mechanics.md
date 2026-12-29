@@ -29,7 +29,7 @@ Pair the delivery with [the pitch’s release, spin and flight](pitch-rendering.
 
 - **Windup.** Establish the pivot foot at the rubber. A common full delivery uses a small rocker step, a pivot and a glove-side knee lift. Show the drive toward home, hand separation, stride-foot plant, hip and trunk rotation, release and follow-through. At the end, show the pitcher getting ready to field.
 - **Stretch and set.** Put the throwing-side foot against the rubber, the other foot ahead, and the body turned more sideways. Show the runner check, hands coming together and a discernible stop before delivering where required. A compact lift or slide step can reduce time to the plate. The player can also use a full lift from the set. Preserve arm acceleration and finish.
-- **Choose deliberately.** The project's default is windup with empty bases and stretch with a runner. This is a tactical choice. Respect the pitcher's actual delivery and governing rules. Animate the ball from the fingers at release. Keep delivery time separate from flight time.
+- **Choose deliberately.** The example simulator defaults to a windup with empty bases and the stretch with a runner. This is a tactical choice. Respect the pitcher's actual delivery and governing rules. Animate the ball from the fingers at release. Keep delivery time separate from flight time.
 - **Read the pitcher.** Stage three alternatives from the same set. On a glance alone the runner stays balanced. On a clear move to the bag the runner returns. On commitment toward home the runner can take a secondary lead if permitted. Frame both feet and hips so viewers can distinguish the actions. Verify the legality of any specific move before calling a balk.
 
 ## Two kinds of throws

@@ -37,9 +37,11 @@ Mentally replay from each runner's perspective. Carry identities forward even wh
 | Count and awards | A walk pushes only the required chain. A regular uncaught foul with two strikes usually leaves the count unchanged. Distinguish a foul tip legally caught, a caught foul fly and a foul bunt on strike three. For an uncaught third strike check first-base occupancy at the pitch and whether there were two outs. OBR 5.05 and 5.09(a). |
 | Pitching and running | Separate a legal pitching position from a coach's preference for pitching from the stretch. Check the applicable stop, disengagement, pitch clock, balk and lead-off rules before depicting a violation. OBR 5.07 and 6.02. |
 
-For interference, obstruction, a ball out of play, substitutions, award timing or replay review, look up the exact facts. Record live or dead ball status and the reference instant for any award. Do not extrapolate from a nearby rule.
+For interference, obstruction, balks, appeals, substitutions and a ball out of play, work through [Advanced rules](advanced-rules.md). Verify the exact facts and the governing rule, including any replay review procedure. Record live or dead ball status and the reference instant for any award. Do not extrapolate from a nearby rule.
 
 ## Reporting and analytics
+
+For a scorecard, an inning balance check, inherited runners and performance calculations, use [Scorekeeping and analytics](scorekeeping-analytics.md).
 
 1. Match date, team, opponent, venue and division. Distinguish a final, live snapshot, suspended game and hypothetical. Confirm inning totals, line score, names, winning play and who was on base from the official box and play-by-play. Check corrections. Quote only what is documented and attribute it.
 2. Use the official scorer for hit, error, fielder's choice, RBI and earned-run decisions. Reaching safely does not establish a hit. Separate player number from scoring position. **1** pitcher, **2** catcher, **3** first baseman, **4** second baseman, **5** third baseman, **6** shortstop, **7** left, **8** center, **9** right. A 6–4–3 describes the handling sequence. Verify both outs before calling it a double play.

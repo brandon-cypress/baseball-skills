@@ -1,0 +1,12 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Baseball knowledge",
+      "description": "Build an AI assistant that explains rules and strategy, teaches player movement, plans practices, analyzes plays and creates baseball content.",
+      "skills": [
+        "baseball-creator"
+      ]
+    }
+  ]
+}
