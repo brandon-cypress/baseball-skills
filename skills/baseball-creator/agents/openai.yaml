@@ -1,4 +1,4 @@
 interface:
   display_name: "Baseball Creator"
-  short_description: "Baseball knowledge, coaching, strategy and content for AI"
+  short_description: "Give your AI a working knowledge of baseball."
   default_prompt: "Use $baseball-creator to explain to a new coach how the order of outs changes a double play, then teach it in a short drill."

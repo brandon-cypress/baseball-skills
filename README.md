@@ -1,10 +1,46 @@
 # Baseball Creator
 
-**Practical baseball knowledge for AI agents.** Give an assistant the instructions to explain rules, teach movement, compare strategies, plan practices, keep score and create accurate baseball content.
+**Give your AI a working knowledge of baseball.**
 
-Imagine one out, a runner on first and a grounder to the first baseman. The fielder steps on the bag and throws to second. The throw beats the runner. Is a foot on second enough? No. Retiring the batter first removed the force. Now a tag is needed. Change the order of the throws and the answer changes, too.
+Baseball Creator helps you build an AI assistant that understands the rules of baseball, how players move and the decisions they make throughout a game.
 
-[Baseball Creator](skills/baseball-creator/SKILL.md) helps an agent find that decisive detail and carry it into a question for a new fan, a game situation for a coach, an article, a video or an interactive drill.
+Use it to plan practices, explain difficult calls, write baseball articles, create instructional videos or build a baseball video game.
+
+## What does it know about baseball?
+
+**Rules and strategy**
+
+Why was the runner safe when the throw beat him to second? Who covers third when the shortstop goes out for a cutoff? How does the defense change with runners on first and third?
+
+**Player mechanics**
+
+From a pitcher's windup to an outfielder's crow hop, Baseball Creator helps your AI understand how players move. It covers throwing, hitting, fielding, baserunning, bunting and the differences between right-handed and left-handed players.
+
+**Pitch movement and ball physics**
+
+A fastball has backspin. A curveball has forward spin. A knuckleball barely rotates. These details matter when you're explaining a pitch, producing an animation or building a simulation.
+
+**Coaching and player development**
+
+Build practice plans that keep players moving. Create drills that teach players to read situations, make decisions and get plenty of repetitions.
+
+**Baseball content and game development**
+
+Create articles, diagrams, videos, interactive lessons and playable baseball experiences with consistent rules, realistic player movements and accurate game situations.
+
+## Try asking your AI
+
+> I've got 12 players, two coaches and 20 minutes. Create an infield drill where we have to make 21 consecutive outs without players standing in line.
+
+> Create a slow-motion video of a left-handed pitcher throwing a curveball from the stretch. Show the grip, release, spin and break.
+
+> Build an interactive baseball game that teaches young players when to throw home and when to hit the cutoff.
+
+> Explain the infield fly rule to a nine-year-old using a diagram.
+
+## Built for anyone who loves baseball
+
+If you're coaching your first team, developing a baseball game or creating content for fans, Baseball Creator gives your AI the baseball knowledge to help you get the details right.
 
 ## Install
 
@@ -30,6 +66,8 @@ For Codex, add `-a codex` and start a prompt with `$baseball-creator`. For an ex
 | “Show a left-handed curveball from the stretch and check the replay.” | [Pitch movement and spin](skills/baseball-creator/references/pitch-rendering.md), [glove fit](skills/baseball-creator/references/glove-wear.md) and [optional simulation tools](skills/baseball-creator/references/tools.md) |
 
 ## Build and evaluate a baseball assistant
+
+[Read the instructions for AI agents](skills/baseball-creator/SKILL.md#instructions-for-ai-agents).
 
 Use [the assistant guide](skills/baseball-creator/references/baseball-assistant.md) for a starter instruction, a sample game record and follow-up questions that change the outcome. A compatible agent reads the instructions and relevant references as it works. No model training or game engine is required. For a custom integration, make the linked guides available to the assistant and store game state in your application.
 

@@ -3,7 +3,7 @@
   "groupings": [
     {
       "title": "Baseball knowledge",
-      "description": "Build an AI assistant that explains rules and strategy, teaches player movement, plans practices, analyzes plays and creates baseball content.",
+      "description": "Give your AI practical baseball knowledge. Teach the rules, explain strategy, coach player mechanics, plan practices and create accurate baseball articles, videos, animations, games and simulations.",
       "skills": [
         "baseball-creator"
       ]
