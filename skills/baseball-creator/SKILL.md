@@ -23,7 +23,7 @@ From a pitcher's windup to an outfielder's crow hop, Baseball Creator helps your
 
 **Pitch movement and ball physics**
 
-A fastball has backspin. A curveball has forward spin. A knuckleball barely rotates. These details matter when you're explaining a pitch, producing an animation or building a simulation.
+A four-seam fastball has backspin. A curveball rolls forward. A knuckleball barely rotates. Show a hitter why some sliders look like they have a red dot and how a different grip can make it disappear.
 
 **Coaching and player development**
 
@@ -81,6 +81,7 @@ For teaching, invite a choice before the reveal if the learner wants practice. E
 - Use [Movement](references/motion.md) for stance, footwork, grip, gaze, body timing and transfers. Set throwing hand independently of batting side. Keep field orientation consistent across views. Assign all nine defenders when staging a full field.
 - When showing or explaining a worn glove, apply [Glove fit and orientation](references/glove-wear.md). Seat the wrist at the heel, align thumb and pocket and carry the fit through the play. For a visual, check the visible face of the glove through each camera change.
 - When depicting a pitch or explaining its movement, use [Pitch rotation and visual checks](references/pitch-rendering.md). A curveball video calls for the delivery, throwing hand, release, forward seam roll, downward break and catch. Pass the pitch, view, spin and path to the renderer and keep them consistent through replay.
+- For pitch recognition, use [the hitter's view](references/pitch-rendering.md#what-a-hitter-can-see). Pair each seam clue with timing and movement. Show what was visible at game speed before explaining it in slow motion.
 - For a broadcast or game, apply [Matchups and scoreboards](references/production.md#matchups-and-scoreboards). Track the pitcher separately from the batter. Keep the score, ball path and controls visible on phones.
 - Use [Optional simulation tools](references/tools.md) only for playable examples, pose data, pitch tracks and replays. Their simplified timing and decisions are illustrative. Use the governing rules for rulings and verified evidence for real plays.
 

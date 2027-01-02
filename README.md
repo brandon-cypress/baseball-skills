@@ -73,7 +73,7 @@ Use [the assistant guide](skills/baseball-creator/references/baseball-assistant.
 
 Use the applicable competition's current rules and local supplements for a live ruling. Ask for missing facts when division, timing or an unseen tag changes the result. Use verified game records for reporting. Keep private team data out of external searches.
 
-Try the [15 review scenarios](skills/baseball-creator/evals/prompts.json) one turn at a time and evaluate the responses against the [separate reviewer key](skills/baseball-creator/evals/answer-key.md). These checks cover explanations, follow-ups, coaching, strategy, scoring and creative output. The automated tests below exercise the optional tools.
+Try the [16 review scenarios](skills/baseball-creator/evals/prompts.json) one turn at a time and evaluate the responses against the [separate reviewer key](skills/baseball-creator/evals/answer-key.md). These checks cover explanations, follow-ups, coaching, strategy, scoring and creative output. The automated tests below exercise the optional tools.
 
 ## Optional offline tools
 

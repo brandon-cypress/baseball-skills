@@ -20,6 +20,28 @@ The leading face points toward home. From **behind the catcher** looking at the 
 
 For the relationship between turn direction and movement see [Alan Nathan’s pitch analysis](https://baseball.physics.illinois.edu/Garcia1.html) and [MLB on active spin](https://www.mlb.com/glossary/statcast/active-spin). Spin rate alone cannot identify a pitch or determine its path. Use the requested variant when known. For an unfamiliar pitch, establish its movement and spin from evidence or declare the illustrative choice. Never silently use a stock fastball.
 
+## What a hitter can see
+
+Start behind home plate. Show the pitch at game speed, then let the hitter look again. Ask, “When did you see it start to drop?” or “Which pitch got there sooner?” A hitter can make a good read without seeing a single stitch.
+
+These are five example grips for a right-handed pitcher throwing down the middle. Use them for an illustration or comparison. Follow recorded grips and releases when recreating a real pitch.
+
+| Pitch | At speed | What to show on replay |
+|---|---|---|
+| Four-seam fastball | A light pink blur, strongest near the sides. | Follow a seam up the front of the ball. Compare its arrival with the changeup. |
+| Tilted curveball | The blur runs at an angle. The ball drops and bends to screen right. | Follow the seam rolling down the front. A still can look much like a fastball. |
+| Changeup | Two soft bands slant down toward screen right. | Show how the slower pitch fades to screen left. A two-seamer can show similar bands. |
+| Gyro slider | A small red spot can appear above and just right of center. | Trace the seam spiraling around the spot as the ball breaks toward screen right. |
+| Knuckleball | The stitches stay distinct. One horseshoe seam can face the hitter. | Track the same stitch as the center drifts. In the zero-spin example it stays fixed relative to the ball. |
+
+For the matching left-handed examples, reverse the lateral break, band slant and slider spot's horizontal offset. Keep the spot high and the direction of forward or backward roll intact. Recompute the view from the new throwing side. Changing only the batter's stance leaves the ball's physical rotation alone.
+
+**Why a dot can disappear.** The spin axis meets the cover at two points called poles. A seam through the pole facing the hitter can look like a red dot as the surrounding stitches turn. Move the grip a little and the seam can trace a ring instead. A dot alone cannot identify a slider. See [Bahill, Baldwin and Nathan on grip and spin patterns](https://sabr.org/journal/article/nickel-and-dime-pitches/).
+
+**Render the same pitch twice.** Keep the ball's outline, leather, size, path and timing intact. At game speed, blend the moving seam over the exposure using the chosen grip and spin axis. Avoid painting a dot on the screen. Keep resting and near-stationary stitches sharp. On replay, use the same release orientation and flight clock, slow playback to 1/20 speed for a close look and resolve individual stitches. Label any enlargement or slowdown.
+
+For a game or recognition drill, withhold pitch names and hints until the hitter commits. Reveal one clue and offer another rep. For a reference chart or article, label the grip examples directly and explain what the still cannot show. Give a cue about timing or direction that works even when the reader cannot distinguish red from white.
+
 ## A one-sentence video request
 
 “Make a video of a pitcher throwing a curveball” is enough. A working shot direction for an original clip follows.
@@ -42,5 +64,6 @@ Run these checks on **each exported angle, cut, replay and delivery format**, in
 
 - **Release.** Check the frame before, at and after separation. Verify glove side, grip continuity, one ball, no pop in size or orientation, and a plausible follow-through.
 - **Seam motion.** Track a distinctive stitch across neighboring frames in a fixed or camera-compensated view. Confirm direction, axis and progression independently of the center. Compare a no-spin knuckleball against its release orientation across the whole flight. Check for skating textures, flickering seams, reverse spin from temporal aliasing and a frozen spinning pitch. A pair of matching endpoints can conceal full turns.
+- **Hitter's view.** Check both throwing hands at the intended display size. On a phone, confirm the strike grid and target highlight stay clear of the ball. A subtle seam cue may only resolve near home. Use the replay for detail instead of enlarging the live ball. Check that any slider spot lines up with the seam near the visible pole in the replay.
 - **Path and finish.** Trace the center separately. Check drop and glove side from the correct view, consistent scale and elapsed time, and one contact or catch. Confirm the seams stay in phase across edits. In a game also pause, scrub and replay the same moment. For a still check grip, visible seam geometry and any arrows. A single frame cannot prove spin.
 - **Evidence.** Record the pitch, view, inspected time range and pass, failure or unresolved detail in working notes. Fix mismatches and recheck the actual export. If the seams are too small or blurred, inspect a larger crop or a matched high-speed pass. If the requested teaching point is hidden, provide a readable insert. A prompt, transform test or separate example does not prove what appeared in the delivered pixels. Tell the creator what remains unverified.
